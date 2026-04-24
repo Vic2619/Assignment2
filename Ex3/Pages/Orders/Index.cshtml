@@ -1,0 +1,45 @@
+﻿@page
+@model Ex3.Pages.Orders.IndexModel
+
+@{
+    ViewData["Title"] = "Index";
+    Layout = "_Layout";
+}
+
+<h1>Orders</h1>
+
+<p>
+    <a href="/Orders/CreateFull" class="btn btn-primary btn-sm">Create New</a>
+</p>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Order Date</th>
+            <th>Agent</th>
+            <th>User</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model.Order)
+        {
+            <tr>
+                <td>@item.OrderDate</td>
+
+                <td>@item.Agent?.AgentName</td>
+
+                <td>@item.User?.UserName</td>
+
+                <td>
+                    <a asp-page="./Edit" asp-route-id="@item.OrderId">Edit</a> |
+                    <a asp-page="./Details" asp-route-id="@item.OrderId">Details</a> |
+                    <a asp-page="./Delete" asp-route-id="@item.OrderId">Delete</a> |
+                    <a asp-page="./Print" asp-route-id="@item.OrderId">Print</a>
+                    <a href="/Reports">Report</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,66 @@
+﻿@page "{id}"
+@model Ex3.Pages.Orders.InvoiceModel
+<style>
+    @@media print {
+        .navbar {
+            display: none !important;
+        }
+
+        button {
+            display: none;
+        }
+    }
+</style>
+<div class="container mt-4">
+
+    <h2>INVOICE #@Model.Order.OrderId</h2>
+
+    <hr />
+
+    <p><b>Customer / Agent:</b> @Model.Order.Agent.AgentName</p>
+    <p><b>Address:</b> @Model.Order.Agent.Address</p>
+    <p><b>Order Date:</b> @Model.Order.OrderDate</p>
+
+    <hr />
+
+    <table class="table table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>#</th>
+                <th>Product Name</th>
+                <th>Unit Price</th>
+                <th>Quantity</th>
+                <th>Total</th>
+            </tr>
+        </thead>
+
+        <tbody>
+        @{
+            int i = 1;
+        }
+
+        @foreach (var d in Model.Order.OrderDetails)
+        {
+            <tr>
+                <td>@i</td>
+                <td>@d.Item.ItemName</td>
+                <td>@d.UnitAmount</td>
+                <td>@d.Quantity</td>
+                <td>@(d.UnitAmount * d.Quantity)</td>
+            </tr>
+            i++;
+        }
+        </tbody>
+    </table>
+
+    <h4 class="text-end text-danger">
+        GRAND TOTAL: @Model.Total
+    </h4>
+
+    <div class="text-end">
+        <button onclick="window.print()" class="btn btn-success">
+            Print
+        </button>
+    </div>
+
+</div>

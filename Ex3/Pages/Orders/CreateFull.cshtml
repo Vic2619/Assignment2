@@ -1,0 +1,137 @@
+﻿@page
+@model Ex3.Pages.Orders.CreateFullModel
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Create Order";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between mb-3">
+        <h2 class="text-primary fw-bold">Create New Order</h2>
+
+        <a href="/Orders"
+           class="btn btn-light border btn-sm px-3">
+            Back to List
+        </a>
+    </div>
+
+    <form method="post">
+
+        <div class="row mt-3">
+
+            <div class="col-md-4">
+
+                <div class="card shadow-sm">
+                    <div class="card-header bg-dark text-white fw-bold">
+                        1. Order Information
+                    </div>
+
+                    <div class="card-body">
+
+                        <label class="fw-bold">Agent</label>
+
+                        <select asp-for="Order.AgentId"
+                                class="form-control"
+                                asp-items="ViewBag.AgentId">
+                        </select>
+
+                        <br />
+
+                        <label class="fw-bold">User</label>
+
+                        <select asp-for="Order.UserId"
+                                class="form-control"
+                                asp-items="ViewBag.UserId">
+                        </select>
+
+                        <div class="alert alert-info mt-3 p-2">
+                            Auto OrderDate = Now
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="col-md-8">
+
+                <div class="card shadow-sm">
+
+                    <div class="card-header bg-primary text-white fw-bold d-flex justify-content-between">
+
+                        <span>2. Order Details</span>
+
+                        <button type="button"
+                                class="btn btn-warning btn-sm"
+                                onclick="addRow()">
+                            Add Item
+                        </button>
+
+                    </div>
+
+                    <div class="card-body">
+
+                        <table class="table table-bordered" id="tbl">
+                            <thead>
+                                <tr>
+                                    <th>Item ID</th>
+                                    <th>Quantity</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="body">
+                                <tr>
+                                    <td>
+                                        <input name="itemId" class="form-control" />
+                                    </td>
+                                    <td>
+                                        <input name="qty" class="form-control" />
+                                    </td>
+                                    <td>
+                                        <button type="button"
+                                                class="btn btn-danger btn-sm"
+                                                onclick="this.closest('tr').remove()">
+                                            Remove
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div class="text-end">
+                            <button type="submit"
+                                    class="btn btn-success px-4">
+                                Complete Order
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </form>
+
+</div>
+
+<script>
+    function addRow() {
+        var row = `
+        <tr>
+            <td><input name="itemId" class="form-control"/></td>
+            <td><input name="qty" class="form-control"/></td>
+            <td>
+                <button type="button"
+                        class="btn btn-danger btn-sm"
+                        onclick="this.closest('tr').remove()">
+                    Remove
+                </button>
+            </td>
+        </tr>`;
+        document.getElementById("body").insertAdjacentHTML("beforeend", row);
+    }
+</script>
